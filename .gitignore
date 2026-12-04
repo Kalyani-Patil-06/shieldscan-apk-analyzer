@@ -1,0 +1,64 @@
+# Ideation & Working Docs (Excluded as requested)
+Ideation/
+ideation/
+
+# Environment & API Secrets (NEVER commit)
+.env
+.env.*
+!.env.example
+
+# Python Cache, Virtual Environments & Test Artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.Python
+venv/
+.venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node / Vite Frontend Dependencies & Build Outputs
+node_modules/
+frontend/node_modules/
+dist/
+dist-ssr/
+frontend/dist/
+frontend/dist-ssr/
+.vite/
+frontend/.vite/
+*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Runtime Databases, Uploaded Samples & Temp Files
+*.db
+*.sqlite
+*.sqlite3
+backend/shieldscan.db
+uploads/
+backend/uploads/
+*.apk
+!sample_apks/*.apk
+*.tmp
+*.bak
+
+# Logs, OS & IDE / Agent Artifacts
+*.log
+logs/
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+.gemini/
+.claude/
+*.swp
+*.swo
+~$*
