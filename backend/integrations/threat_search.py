@@ -51,10 +51,10 @@ def classify_query(query: str) -> str:
     q = query.strip()
     if re.fullmatch(r"[A-Fa-f0-9]{64}", q) or re.fullmatch(r"[A-Fa-f0-9]{40}", q) or re.fullmatch(r"[A-Fa-f0-9]{32}", q):
         return "hash"
-    if re.fullmatch(r"(?:[a-zA-Z0-9_]+\.){2,}[a-zA-Z0-9_]+", q) and not q.endswith((".com", ".in", ".org", ".net", ".top", ".xyz", ".php")):
-        return "package"
     if re.fullmatch(r"(?:25[0-5]|2[0-4]\d|[01]?\d\d?)(?:\.(?:25[0-5]|2[0-4]\d|[01]?\d\d?)){3}", q):
         return "ipv4"
+    if re.fullmatch(r"[a-zA-Z][a-zA-Z0-9_]*(?:\.[a-zA-Z0-9_]+){2,}", q) and not q.lower().endswith((".com", ".in", ".org", ".net", ".top", ".xyz", ".php", ".io", ".co")):
+        return "package"
     if q.startswith(("http://", "https://")) or ("." in q and " " not in q):
         return "domain"
     return "keyword"
@@ -148,6 +148,34 @@ def query_google_play(package_id: str) -> dict:
             "url": url,
             "detail": f"Could not reach Google Play Store ({type(e).__name__}).",
         }
+
+
+def query_google_play_search(keyword: str) -> dict:
+    """Search Google Play Store by app name/keyword to surface matching live Android package IDs."""
+    url = f"https://play.google.com/store/search?q={urllib.parse.quote(keyword)}&c=apps&hl=en&gl=in"
+    try:
+        resp = requests.get(
+            url,
+            timeout=4,
+            headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"},
+        )
+        if resp.status_code == 200:
+            pkgs = list(dict.fromkeys(re.findall(r"/store/apps/details\?id=([a-zA-Z0-9_.]+)", resp.text)))[:5]
+            return {
+                "source": "Google Play Store Search",
+                "status": "LISTED" if pkgs else "NOT_FOUND",
+                "listed": len(pkgs) > 0,
+                "matched_packages": pkgs,
+                "url": url,
+                "detail": (
+                    f"Found {len(pkgs)} Play Store app(s): {', '.join(pkgs[:3])}"
+                    if pkgs
+                    else "No matching official apps found on Google Play Store search."
+                ),
+            }
+        return {"source": "Google Play Store Search", "status": f"HTTP_{resp.status_code}", "listed": None, "url": url, "detail": f"Google Play search returned HTTP {resp.status_code}."}
+    except Exception as e:
+        return {"source": "Google Play Store Search", "status": "OFFLINE", "listed": None, "url": url, "detail": f"Could not reach Google Play ({type(e).__name__})."}
 
 
 def query_otx(query: str, query_type: str) -> dict:
@@ -334,7 +362,12 @@ def search_online_threats(query: str) -> dict:
 
     executor = ThreadPoolExecutor(max_workers=4)
     try:
-        f_play = executor.submit(query_google_play, clean_query) if query_type == "package" else None
+        if query_type == "package":
+            f_play = executor.submit(query_google_play, clean_query)
+        elif query_type == "keyword":
+            f_play = executor.submit(query_google_play_search, clean_query)
+        else:
+            f_play = None
         f_otx = executor.submit(query_otx, clean_query, query_type)
         f_mb = executor.submit(query_malwarebazaar, clean_query, query_type)
         f_vt = executor.submit(query_virustotal, clean_query, query_type)
@@ -399,10 +432,13 @@ def search_online_threats(query: str) -> dict:
     if play_result:
         if play_result.get("listed") is False:
             risk_score = max(risk_score, 72 if bank_check.get("bank") or any(w in clean_query.lower() for w in SUSPICIOUS_SCAM_WORDS) else 55)
-            reasons.append("Package is NOT hosted on official Google Play Store (sideloaded distribution risk).")
+            reasons.append("Not found on official Google Play Store (sideloaded / unverified distribution risk).")
         elif play_result.get("listed") is True and bank_check["status"] != "OFFICIAL_WHITELISTED":
             risk_score = min(risk_score, 30) if not local_matches else risk_score
-            reasons.append(f"Verified active listing on Google Play Store ({play_result.get('app_title')}).")
+            if play_result.get("app_title"):
+                reasons.append(f"Verified active listing on Google Play Store ({play_result.get('app_title')}).")
+            elif play_result.get("matched_packages"):
+                reasons.append(f"Google Play Store returned matching package(s): {', '.join(play_result['matched_packages'][:3])}.")
 
     if otx_result.get("pulse_count", 0) > 0:
         risk_score = max(risk_score, 88)

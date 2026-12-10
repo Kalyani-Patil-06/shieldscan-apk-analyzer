@@ -1,6 +1,6 @@
 import {
-  Upload, Search, BarChart3, FileText,
-  Settings, History, Globe, LayoutDashboard
+  LayoutDashboard, Upload, Search, FileText,
+  BarChart3, Globe, ShieldCheck
 } from 'lucide-react'
 
 const navItems = [
@@ -10,58 +10,52 @@ const navItems = [
   { id: 'reports', label: 'Threat Archives', icon: FileText },
   { id: 'analytics', label: 'Risk Analytics', icon: BarChart3 },
   { id: 'surveillance', label: 'Live Surveillance', icon: Globe },
-]
-
-const bottomItems = [
-  { id: 'history', label: 'Audit Trail', icon: History },
-  { id: 'settings', label: 'Configuration', icon: Settings },
+  { id: 'history', label: 'Audit Trail / Config', icon: ShieldCheck },
 ]
 
 export default function Sidebar({ active, onNavigate }) {
   return (
-    <aside className="fixed left-0 top-16 bottom-0 w-64 bg-white border-r border-slate-200/80 flex flex-col justify-between py-4 z-40">
+    <aside className="fixed left-0 top-14 bottom-0 w-60 bg-white border-r border-slate-200 flex flex-col justify-between py-5 z-40">
       {/* Main Nav */}
-      <nav className="flex flex-col gap-1 px-3">
-        <p className="text-[10px] font-semibold uppercase tracking-widest text-slate-400 px-3 mb-2">
-          Security Modules
+      <nav className="flex flex-col gap-0.5 px-3">
+        <p className="text-[10px] font-mono font-medium uppercase tracking-widest text-slate-400 px-3 mb-2">
+          Workspace
         </p>
-        {navItems.map(item => (
-          <button
-            key={item.id}
-            onClick={() => onNavigate(item.id)}
-            className={`
-              flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer
-              ${active === item.id
-                ? 'bg-[#2C4A8C]/10 text-[#2C4A8C] border border-[#2C4A8C]/20 shadow-xs'
-                : 'text-slate-500 hover:bg-slate-50 hover:text-slate-800 border border-transparent'
-              }
-            `}
-          >
-            <item.icon className={`w-4 h-4 ${active === item.id ? 'text-[#2C4A8C]' : 'text-slate-400'}`} />
-            {item.label}
-          </button>
-        ))}
+        {navItems.map((item) => {
+          const isActive = active === item.id || (item.id === 'history' && active === 'settings')
+          return (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => onNavigate(item.id)}
+              className={`
+                relative flex items-center gap-2.5 px-3 py-2 rounded-md text-xs font-medium transition cursor-pointer
+                ${isActive
+                  ? 'bg-[#2C4A8C]/8 text-[#2C4A8C] font-semibold'
+                  : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+                }
+              `}
+            >
+              {isActive && (
+                <span className="absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-r bg-[#2C4A8C]" />
+              )}
+              <item.icon className={`w-3.5 h-3.5 ${isActive ? 'text-[#2C4A8C]' : 'text-slate-400'}`} />
+              <span>{item.label}</span>
+            </button>
+          )
+        })}
       </nav>
 
-      {/* Bottom Nav */}
-      <nav className="flex flex-col gap-1 px-3 border-t border-slate-100 pt-3">
-        {bottomItems.map(item => (
-          <button
-            key={item.id}
-            onClick={() => onNavigate(item.id)}
-            className={`
-              flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer
-              ${active === item.id
-                ? 'bg-[#2C4A8C]/10 text-[#2C4A8C] border border-[#2C4A8C]/20 shadow-xs'
-                : 'text-slate-500 hover:bg-slate-50 hover:text-slate-800 border border-transparent'
-              }
-            `}
-          >
-            <item.icon className={`w-4 h-4 ${active === item.id ? 'text-[#2C4A8C]' : 'text-slate-400'}`} />
-            {item.label}
-          </button>
-        ))}
-      </nav>
+      {/* Bottom Environment Info Card */}
+      <div className="px-4">
+        <div className="border-t border-slate-200 pt-4">
+          <p className="text-[9px] font-mono uppercase tracking-widest text-slate-400 mb-1">
+            Environment
+          </p>
+          <p className="text-xs font-semibold text-slate-800">Analyst sandbox</p>
+          <p className="text-[11px] text-slate-400 mt-0.5">Live SQLite + XGBoost</p>
+        </div>
+      </div>
     </aside>
   )
 }

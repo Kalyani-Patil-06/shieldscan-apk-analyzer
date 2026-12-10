@@ -1,257 +1,250 @@
 import { useNavigate } from 'react-router-dom'
-import {
-  Upload, Search, ArrowRight, ShieldCheck, Cpu
-} from 'lucide-react'
+import { ArrowUpRight, Upload, Search } from 'lucide-react'
+
+function HeroSignalMap() {
+  return (
+    <div className="w-full max-w-[360px] ml-auto rounded-lg border border-slate-700/70 bg-[#0F1B3D]/85 backdrop-blur-sm p-4 shadow-xl">
+      <div className="flex items-center justify-between text-[10px] font-mono tracking-wider text-slate-400 pb-3 mb-3 border-b border-slate-700/60">
+        <span>FIG. 01 / SIGNAL MAP</span>
+        <span className="text-blue-300">SCAN MODE · APK</span>
+      </div>
+
+      <div className="relative h-40 rounded border border-slate-700/60 bg-[#081026] overflow-hidden dark-signal-grid-bg flex items-center justify-center">
+        <svg viewBox="0 0 320 150" className="w-full h-full">
+          <defs>
+            <radialGradient id="signalGlow" cx="50%" cy="55%" r="45%">
+              <stop offset="0%" stopColor="#60A5FA" stopOpacity="0.45" />
+              <stop offset="55%" stopColor="#2C4A8C" stopOpacity="0.22" />
+              <stop offset="100%" stopColor="#081026" stopOpacity="0" />
+            </radialGradient>
+            <linearGradient id="waveLine" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#3B82F6" stopOpacity="0.2" />
+              <stop offset="50%" stopColor="#93C5FD" stopOpacity="0.95" />
+              <stop offset="100%" stopColor="#3B82F6" stopOpacity="0.2" />
+            </linearGradient>
+          </defs>
+
+          <rect x="0" y="0" width="320" height="150" fill="url(#signalGlow)" />
+
+          {/* Coordinate crosshairs */}
+          <line x1="160" y1="12" x2="160" y2="138" stroke="#334155" strokeWidth="1" strokeDasharray="3 3" />
+          <line x1="20" y1="78" x2="300" y2="78" stroke="#334155" strokeWidth="1" strokeDasharray="3 3" />
+
+          {/* Concentric scanner rings */}
+          <circle cx="160" cy="78" r="24" fill="none" stroke="#3B82F6" strokeOpacity="0.35" strokeWidth="1" />
+          <circle cx="160" cy="78" r="46" fill="none" stroke="#60A5FA" strokeOpacity="0.22" strokeWidth="1" />
+          <circle cx="160" cy="78" r="68" fill="none" stroke="#93C5FD" strokeOpacity="0.12" strokeWidth="1" />
+
+          {/* Signal waveform */}
+          <polyline
+            fill="none"
+            stroke="url(#waveLine)"
+            strokeWidth="1.75"
+            points="16,96 52,96 72,88 90,104 110,64 128,92 146,34 160,78 175,44 192,98 214,68 232,94 256,86 304,90"
+          />
+
+          {/* Flagged nodes */}
+          <circle cx="146" cy="34" r="3.5" fill="#F87171" />
+          <circle cx="175" cy="44" r="3" fill="#60A5FA" />
+          <circle cx="160" cy="78" r="4" fill="#93C5FD" />
+        </svg>
+
+        <div className="absolute bottom-2 left-2.5 right-2.5 flex items-center justify-between text-[9px] font-mono text-slate-400">
+          <span>VECTOR: DEX + MANIFEST</span>
+          <span className="text-emerald-400">SHAP ACTIVE</span>
+        </div>
+      </div>
+    </div>
+  )
+}
 
 export default function LandingPage() {
   const navigate = useNavigate()
 
-  const handleGetStarted = () => {
-    navigate('/login')
+  const goToPortal = (section = 'analyze') => {
+    navigate(`/login?next=${section}`)
   }
 
   return (
-    <div className="min-h-screen bg-[#FAFAFC] text-[#1E2022] font-sans antialiased selection:bg-blue-100 selection:text-[#2C4A8C]">
-      
-      {/* ═══ NAVBAR (Minimal: Logo & Get Started with #2C4A8C) ═══ */}
-      <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-100 transition-all">
-        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+    <div className="min-h-screen bg-[#FAFAFB] text-slate-900 font-sans antialiased selection:bg-blue-100 selection:text-[#2C4A8C]">
+
+      {/* ═══ MINIMAL NAVBAR ═══ */}
+      <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
+        <div className="max-w-6xl mx-auto px-6 h-14 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-[#2C4A8C] flex items-center justify-center text-white font-bold text-sm shadow-sm shadow-[#2C4A8C]/20">
+            <div className="w-7 h-7 rounded-md bg-[#2C4A8C] flex items-center justify-center text-white font-bold text-xs">
               S
             </div>
-            <span className="text-lg font-bold tracking-tight text-slate-900">
-              Shield<span className="text-[#2C4A8C]">Scan</span>
-              <span className="text-[11px] font-semibold text-[#2C4A8C] bg-blue-50 px-1.5 py-0.5 rounded ml-1 border border-blue-100">
-                AI
-              </span>
+            <span className="text-sm font-semibold tracking-tight text-slate-900">
+              ShieldScan <span className="text-[#2C4A8C]">AI</span>
             </span>
           </div>
 
           <button
-            onClick={handleGetStarted}
-            className="px-6 py-2 rounded-full bg-[#2C4A8C] text-white text-xs font-semibold hover:bg-[#233b70] transition-all duration-200 shadow-sm hover:shadow-md cursor-pointer"
+            onClick={() => goToPortal('analyze')}
+            className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-md bg-[#2C4A8C] text-white text-xs font-medium hover:bg-[#223A70] transition cursor-pointer"
           >
             Get Started
+            <ArrowUpRight className="w-3.5 h-3.5" />
           </button>
         </div>
       </header>
 
       {/* ═══ FULL-WIDTH HERO SECTION ═══ */}
-      <section className="relative w-full h-[360px] md:h-[400px] overflow-hidden flex items-center">
-        <img 
-          src="/hero-bg.png" 
-          alt="Cybersecurity Code Background" 
-          className="absolute inset-0 w-full h-full object-cover object-center"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/80 to-[#2C4A8C]/60" />
-
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-6">
-          <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-400/20 backdrop-blur-md mb-4">
-              <span className="w-2 h-2 rounded-full bg-blue-400 animate-pulse" />
-              <span className="text-xs font-medium text-blue-200 tracking-wide">
-                Next-Gen Banking Trojan Defense
-              </span>
+      <section className="relative w-full bg-[#0A132C] text-white border-b border-slate-800 overflow-hidden">
+        <div className="absolute inset-0 dark-signal-grid-bg opacity-70 pointer-events-none" />
+        <div className="relative z-10 max-w-6xl mx-auto px-6 py-12 md:py-16 grid lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-7">
+            <div className="inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-widest text-slate-300 mb-4">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+              <span>Android Threat Intelligence</span>
             </div>
 
-            <h1 className="text-3xl md:text-5xl font-extrabold text-white tracking-tight leading-tight mb-3">
+            <h1 className="text-3xl md:text-5xl font-bold tracking-tight leading-[1.08] text-white mb-4">
               Intelligent APK <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-300 via-sky-200 to-indigo-200">
-                Malware Analysis
-              </span>
+              <span className="text-blue-300 font-semibold">Malware Analysis</span>
             </h1>
 
             <p className="text-sm md:text-base text-slate-300 font-normal leading-relaxed max-w-xl mb-6">
-              Automated reverse engineering, behavioral dynamic sandboxing, and GenAI-powered risk scoring specifically tailored for banking fraud prevention.
+              AI-powered Android malware analysis and banking fraud defense. Turn suspicious apps into evidence your team can act on.
             </p>
 
-            <div className="flex flex-wrap items-center gap-6 text-xs font-medium text-slate-300">
-              <div className="flex items-center gap-1.5">
-                <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                <span>96.4% Detection Accuracy</span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <Cpu className="w-4 h-4 text-blue-400" />
-                <span>Under 10 Min Turnaround</span>
-              </div>
+            <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-slate-300">
+              <span className="px-3 py-1 rounded border border-slate-700 bg-slate-900/60">
+                96.4% accuracy
+              </span>
+              <span className="px-3 py-1 rounded border border-slate-700 bg-slate-900/60">
+                &lt;10 min turnaround
+              </span>
             </div>
+          </div>
+
+          <div className="lg:col-span-5 hidden sm:block">
+            <HeroSignalMap />
           </div>
         </div>
       </section>
 
-      {/* ═══ 2 PRIMARY OPTIONS DIRECTLY BELOW HERO (Balanced Width & Centered) ═══ */}
-      <main className="max-w-4xl mx-auto px-6 pt-12 pb-16">
-        <div className="text-center mb-8">
-          <h2 className="text-2xl font-bold text-slate-900 tracking-tight">Choose Analysis Mode</h2>
-          <p className="text-xs text-slate-500 mt-1">Select how you want to inspect suspicious applications</p>
+      {/* ═══ TWO WAYS TO BEGIN ═══ */}
+      <section className="max-w-4xl mx-auto px-6 pt-12 pb-10">
+        <div className="text-center mb-7">
+          <p className="text-[10px] font-mono uppercase tracking-widest text-slate-400 mb-1.5">
+            Start an investigation
+          </p>
+          <h2 className="text-2xl font-semibold text-slate-900 tracking-tight">
+            Two ways to begin
+          </h2>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-6">
-          
-          {/* OPTION 1: Upload APK */}
-          <div
-            onClick={handleGetStarted}
-            className="group relative bg-white border border-slate-200/90 rounded-2xl p-7 hover:border-[#2C4A8C]/50 hover:shadow-xl hover:shadow-[#2C4A8C]/5 transition-all duration-300 cursor-pointer flex flex-col justify-between"
+        <div className="grid md:grid-cols-2 gap-5">
+          {/* Option 1: Upload APK File */}
+          <button
+            type="button"
+            onClick={() => goToPortal('analyze')}
+            className="group text-left bg-white border border-slate-200 rounded-lg p-6 hover:border-[#2C4A8C] transition cursor-pointer flex items-start justify-between gap-4"
           >
             <div>
-              <div className="w-12 h-12 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-[#2C4A8C] mb-5 group-hover:bg-[#2C4A8C] group-hover:text-white transition-all duration-200 shadow-sm">
-                <Upload className="w-5 h-5" />
+              <div className="w-9 h-9 rounded-md bg-slate-50 border border-slate-200 flex items-center justify-center text-[#2C4A8C] mb-4 group-hover:bg-[#2C4A8C] group-hover:text-white group-hover:border-[#2C4A8C] transition">
+                <Upload className="w-4 h-4" />
               </div>
-              <div className="flex items-center justify-between mb-2">
-                <h3 className="text-lg font-bold text-slate-900 group-hover:text-[#2C4A8C] transition-colors">
-                  Upload APK File
-                </h3>
-                <span className="text-[11px] font-medium px-2.5 py-0.5 bg-slate-100 text-slate-600 rounded-full border border-slate-200">
-                  Direct Upload
-                </span>
-              </div>
-              <p className="text-sm text-slate-500 leading-relaxed">
-                Upload an Android package (.apk) directly for decompilation, permission mapping, and automated static-dynamic evaluation.
+              <h3 className="text-sm font-semibold text-slate-900 group-hover:text-[#2C4A8C] transition">
+                Upload APK File
+              </h3>
+              <p className="text-xs text-slate-500 mt-1 leading-relaxed">
+                Submit an Android package for analysis.
               </p>
             </div>
+            <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-[#2C4A8C] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition flex-shrink-0" />
+          </button>
 
-            <div className="pt-6 mt-6 border-t border-slate-100 flex items-center justify-between">
-              <span className="text-xs font-semibold text-slate-400 group-hover:text-[#2C4A8C] transition-colors">
-                Supports up to 100MB
-              </span>
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#2C4A8C] group-hover:translate-x-1 transition-transform">
-                Proceed to Upload <ArrowRight className="w-3.5 h-3.5" />
-              </span>
-            </div>
-          </div>
-
-          {/* OPTION 2: Search Online */}
-          <div
-            onClick={handleGetStarted}
-            className="group relative bg-white border border-slate-200/90 rounded-2xl p-7 hover:border-[#2C4A8C]/50 hover:shadow-xl hover:shadow-[#2C4A8C]/5 transition-all duration-300 cursor-pointer flex flex-col justify-between"
+          {/* Option 2: Search Online Threats */}
+          <button
+            type="button"
+            onClick={() => goToPortal('search')}
+            className="group text-left bg-white border border-slate-200 rounded-lg p-6 hover:border-[#2C4A8C] transition cursor-pointer flex items-start justify-between gap-4"
           >
             <div>
-              <div className="w-12 h-12 rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-700 mb-5 group-hover:bg-[#2C4A8C] group-hover:text-white transition-all duration-200 shadow-sm">
-                <Search className="w-5 h-5" />
+              <div className="w-9 h-9 rounded-md bg-slate-50 border border-slate-200 flex items-center justify-center text-[#2C4A8C] mb-4 group-hover:bg-[#2C4A8C] group-hover:text-white group-hover:border-[#2C4A8C] transition">
+                <Search className="w-4 h-4" />
               </div>
-              <div className="flex items-center justify-between mb-2">
-                <h3 className="text-lg font-bold text-slate-900 group-hover:text-[#2C4A8C] transition-colors">
-                  Search Threat Intel
-                </h3>
-                <span className="text-[11px] font-medium px-2.5 py-0.5 bg-slate-100 text-slate-600 rounded-full border border-slate-200">
-                  Online Database
-                </span>
-              </div>
-              <p className="text-sm text-slate-500 leading-relaxed">
-                Query public threat intelligence, repositories, and feeds by package identifier, app name, or cryptographic hash (SHA-256 / MD5).
+              <h3 className="text-sm font-semibold text-slate-900 group-hover:text-[#2C4A8C] transition">
+                Search Online Threats
+              </h3>
+              <p className="text-xs text-slate-500 mt-1 leading-relaxed">
+                Look up known threats and app intelligence.
               </p>
             </div>
-
-            <div className="pt-6 mt-6 border-t border-slate-100 flex items-center justify-between">
-              <span className="text-xs font-semibold text-slate-400 group-hover:text-[#2C4A8C] transition-colors">
-                Live Global Feeds
-              </span>
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#2C4A8C] group-hover:translate-x-1 transition-transform">
-                Search Repository <ArrowRight className="w-3.5 h-3.5" />
-              </span>
-            </div>
-          </div>
-
-        </div>
-      </main>
-
-      {/* ═══ STATS BANNER (Symmetric, Centered, Project-Specific Metrics) ═══ */}
-      <section className="bg-[#F8F9FA] border-y border-slate-200/60 py-20">
-        <div className="max-w-5xl mx-auto px-6">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-0">
-            
-            {/* Stat 1: Dataset Samples */}
-            <div className="text-center px-4">
-              <p className="text-3xl md:text-4xl font-normal text-slate-900 font-serif tracking-tight">
-                32,000+
-              </p>
-              <p className="text-xs text-slate-400 font-normal mt-2 leading-relaxed">
-                Malware samples trained
-              </p>
-            </div>
-
-            {/* Stat 2: Accuracy */}
-            <div className="text-center px-4 lg:border-l lg:border-slate-200/70">
-              <p className="text-3xl md:text-4xl font-normal text-slate-900 font-serif tracking-tight">
-                96.4%
-              </p>
-              <p className="text-xs text-slate-400 font-normal mt-2 leading-relaxed">
-                Detection precision
-              </p>
-            </div>
-
-            {/* Stat 3: Turnaround Time */}
-            <div className="text-center px-4 lg:border-l lg:border-slate-200/70">
-              <p className="text-3xl md:text-4xl font-normal text-slate-900 font-serif tracking-tight">
-                &lt; 10 min
-              </p>
-              <p className="text-xs text-slate-400 font-normal mt-2 leading-relaxed">
-                Automated triage turnaround
-              </p>
-            </div>
-
-            {/* Stat 4: STIX / CERT-In compliance */}
-            <div className="text-center px-4 lg:border-l lg:border-slate-200/70">
-              <p className="text-3xl md:text-4xl font-normal text-slate-900 font-serif tracking-tight">
-                100%
-              </p>
-              <p className="text-xs text-slate-400 font-normal mt-2 leading-relaxed">
-                STIX 2.1 &amp; TAXII ready
-              </p>
-            </div>
-
-          </div>
+            <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-[#2C4A8C] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition flex-shrink-0" />
+          </button>
         </div>
       </section>
 
-      {/* ═══ DARK NAVY FOOTER ═══ */}
-      <footer className="bg-[#0F172A] text-slate-400 py-14 border-t border-slate-800">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="grid md:grid-cols-4 gap-8 mb-10 pb-10 border-b border-slate-800 text-xs">
-            <div className="md:col-span-2">
-              <div className="flex items-center gap-2 mb-3">
-                <div className="w-7 h-7 rounded-lg bg-[#2C4A8C] flex items-center justify-center text-white font-bold text-xs">
-                  S
-                </div>
-                <span className="text-base font-bold text-white tracking-tight">
-                  Shield<span className="text-blue-400">Scan</span> AI
-                </span>
-              </div>
-              <p className="text-slate-400 max-w-sm leading-relaxed mb-4">
-                Generative AI-Powered APK Malware Analysis & Risk Scoring Platform. Built for Bank of India × IIT Hyderabad Banking Hackathon (Problem Statement 1).
+      {/* ═══ LIGHT-SERIF STATS BAR ═══ */}
+      <section className="max-w-4xl mx-auto px-6 py-8">
+        <div className="bg-white border border-slate-200 rounded-lg grid grid-cols-2 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-slate-200">
+          {[
+            { value: '32,000+', label: 'SAMPLES' },
+            { value: '96.4%', label: 'PRECISION' },
+            { value: '<10 min', label: 'TURNAROUND' },
+            { value: '100%', label: 'STIX 2.1' },
+          ].map((stat) => (
+            <div key={stat.label} className="py-6 px-4 text-center">
+              <p className="font-serif text-3xl md:text-4xl font-normal text-slate-900 tracking-tight">
+                {stat.value}
               </p>
-              <div className="flex items-center gap-2 text-emerald-400">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span>Active Threat Intelligence Feeds</span>
-              </div>
+              <p className="text-[10px] font-mono tracking-widest text-slate-400 mt-1.5 uppercase">
+                {stat.label}
+              </p>
             </div>
+          ))}
+        </div>
+      </section>
 
-            <div>
-              <h5 className="text-white font-semibold uppercase tracking-wider mb-3">Core Modules</h5>
-              <ul className="space-y-2 text-slate-400">
-                <li>Static Bytecode Decompiler</li>
-                <li>Dynamic Sandbox Instrumentation</li>
-                <li>XGBoost & SHAP Explainability</li>
-                <li>Gemini GenAI Multi-View Reports</li>
-              </ul>
-            </div>
+      {/* ═══ FROM SAMPLE TO EVIDENCE WORKFLOW ═══ */}
+      <section className="max-w-4xl mx-auto px-6 pt-6 pb-16">
+        <div className="flex items-end justify-between border-b border-slate-200 pb-3 mb-6">
+          <h2 className="text-lg font-semibold text-slate-900 tracking-tight">
+            From sample to evidence
+          </h2>
+          <span className="text-[10px] font-mono uppercase tracking-widest text-slate-400">
+            The Analyst Workflow
+          </span>
+        </div>
 
-            <div>
-              <h5 className="text-white font-semibold uppercase tracking-wider mb-3">Institutional Links</h5>
-              <ul className="space-y-2 text-slate-400">
-                <li>Bank of India Cyber Cell</li>
-                <li>IIT Hyderabad Research</li>
-                <li>CERT-In Guidelines Compliance</li>
-                <li>STIX 2.1 Threat Intel Standards</li>
-              </ul>
+        <div className="grid md:grid-cols-3 gap-4">
+          {[
+            { step: '01', title: 'Collect', desc: 'Upload an APK or look up a suspicious app.' },
+            { step: '02', title: 'Analyze', desc: 'Review model signals and banking fraud indicators.' },
+            { step: '03', title: 'Share', desc: 'Package findings as STIX 2.1 for handoff.' },
+          ].map((item) => (
+            <div key={item.step} className="bg-white border border-slate-200 rounded-lg p-5">
+              <span className="text-[10px] font-mono text-[#2C4A8C] font-semibold">
+                {item.step}
+              </span>
+              <h3 className="text-sm font-semibold text-slate-900 mt-2">{item.title}</h3>
+              <p className="text-xs text-slate-500 mt-1 leading-relaxed">{item.desc}</p>
             </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ═══ MINIMAL DARK NAVY FOOTER ═══ */}
+      <footer className="bg-[#0A132C] text-slate-300 border-t border-slate-800">
+        <div className="max-w-6xl mx-auto px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+          <div className="flex items-center gap-2.5">
+            <div className="w-6 h-6 rounded bg-[#2C4A8C] flex items-center justify-center text-white font-bold text-[11px]">
+              S
+            </div>
+            <span className="font-semibold text-white">ShieldScan AI</span>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
-            <p>© 2026 ShieldScan AI. All rights reserved.</p>
-            <p>Designed for Academic & Enterprise Security Research</p>
-          </div>
+          <p className="text-slate-400 text-center">
+            Android threat intelligence / Banking fraud defense
+          </p>
+
+          <span className="text-[10px] font-mono uppercase tracking-widest text-slate-400">
+            SHIELDSCAN AI
+          </span>
         </div>
       </footer>
 
